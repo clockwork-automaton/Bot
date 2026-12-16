@@ -1,0 +1,841 @@
+{
+  "listen": {
+    "host": "0.0.0.0",
+    "port": 6700,
+    "path": "/onebot/v11/ws",
+    "access_token": ""
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key": "",
+    "model": "deepseek-chat",
+    "model_alias": "",
+    "temperature": 1.0,
+    "max_tokens": 1200,
+    "max_tokens_chat": 400,
+    "model_lite": "",
+    "timeout": 60,
+    "thinking": false
+  },
+  "llm_fallback": {
+    "enable": true,
+    "backend": "auto",
+    "active": "default",
+    "probe_minutes": 10,
+    "profiles": {
+      "default": {
+        "label": "默认",
+        "engine": "codebuddy",
+        "model": "",
+        "effort": "",
+        "timeout": 180,
+        "max_chars": 1200
+      },
+      "qoder": {
+        "label": "额度另一条线",
+        "engine": "qoder",
+        "model": "",
+        "effort": "medium",
+        "timeout": 240,
+        "max_chars": 1200
+      }
+    }
+  },
+  "persona": {
+    "name": "大肥鱼",
+    "file": "personas/dafeiyu.md",
+    "world_file": "personas/world.md",
+    "variants": {
+      "dafeiyu": "personas/dafeiyu.md",
+      "yujie": "personas/yujie.md",
+      "shaonv": "personas/shaonv.md",
+      "loli": "personas/loli.md"
+    },
+    "current": "dafeiyu"
+  },
+  "trigger": {
+    "private": "all",
+    "group": "at_or_keyword",
+    "nicknames": [
+      "大肥鱼",
+      "肥鱼",
+      "鲸鱼娘"
+    ],
+    "nickname_anywhere": true,
+    "command_prefixes": [
+      "/",
+      "!",
+      "！"
+    ],
+    "keywords": [
+      "小鱼",
+      "喂"
+    ],
+    "hot_words": [
+      "白饭"
+    ],
+    "keyword_max_len": 12,
+    "chance": {
+      "hot": 0.85,
+      "keyword": 0.4,
+      "persona": 0.5,
+      "regex": 0.4,
+      "analysis": 0.25
+    },
+    "regex": [],
+    "intent_words": {
+      "查行情": [
+        "查行情",
+        "看看行情",
+        "现在什么价"
+      ],
+      "复盘": [
+        "复盘",
+        "总结一下今天"
+      ]
+    },
+    "persona_keywords": [],
+    "analysis_words": [
+      "大涨",
+      "大跌",
+      "涨停",
+      "跌停",
+      "利好",
+      "利空",
+      "新闻",
+      "快讯",
+      "突发",
+      "出消息了",
+      "暴跌",
+      "暴涨"
+    ]
+  },
+  "rate_limit": {
+    "min_interval": 2.5,
+    "max_extra": 5.0,
+    "max_per_minute": 20,
+    "max_concurrent": 4,
+    "merge_window": 0.6,
+    "merge_max_wait": 2.5,
+    "self_check_min_gap": 0.5,
+    "caption_min_gap": 0.4
+  },
+  "context": {
+    "max_turns": 10,
+    "db_path": "history.db",
+    "assistant_max_chars": 300,
+    "summary_max_chars": 600,
+    "summary_line_chars": 120,
+    "recall": {
+      "enable": true,
+      "limit": 4,
+      "max_chars": 140,
+      "recency_tau_days": 7
+    },
+    "person_chain": {
+      "enable": true,
+      "limit": 6,
+      "max_chars": 120,
+      "recency_tau_days": 7
+    }
+  },
+  "journal": {
+    "enable": true,
+    "dir": "logs/journal",
+    "max_chars": 500
+  },
+  "tasks": {
+    "enable": true,
+    "db_path": "logs/tasks.db",
+    "timeout": 900,
+    "max_rows": 500
+  },
+  "watchdog": {
+    "probe_timeout": 2.0,
+    "restart_backoff": 300,
+    "max_restarts_hour": 3
+  },
+  "send": {
+    "max_chars": 400,
+    "delay_between_parts": 1.2,
+    "prefix_reply": true,
+    "bubble_split": {
+      "enable": true,
+      "sep": "||",
+      "max_parts": 3
+    },
+    "typing": {
+      "enable": true,
+      "per_char": 0.06,
+      "min": 0.4,
+      "max": 2.0
+    }
+  },
+  "emoji": {
+    "enable": false,
+    "dir": "emojis",
+    "db_path": "emoji.db",
+    "hot_threshold": 2,
+    "max_per_day": 20,
+    "add_to_qq": true,
+    "category_folders": {
+      "表情包": "表情包",
+      "梗图": "梗图",
+      "美图": "美图"
+    },
+    "other_dir": "_非表情包"
+  },
+  "qqface": {
+    "enable": true,
+    "catalog": "data/qq_faces.json",
+    "db_path": "qqface.db"
+  },
+  "voice": {
+    "enable": true,
+    "max_chars": 300
+  },
+  "vision": {
+    "enable": false,
+    "naming": true,
+    "in_chat": true,
+    "max_bytes": 1500000,
+    "max_tokens": 900,
+    "max_images": 2,
+    "recent_minutes": 10,
+    "caption": true
+  },
+  "image_gen": {
+    "enable": true,
+    "active": "agy",
+    "fallback_on_error": true,
+    "output_dir": "out/images",
+    "providers": {
+      "agy": {
+        "label": "Antigravity (Gemini 本机免密)",
+        "exe": "agy",
+        "effort": "",
+        "timeout": 120,
+        "policy_retry": true,
+        "policy_attempts": 3
+      },
+      "openai": {
+        "label": "OpenAI / GPT-4o / DALL-E 3 (预留)",
+        "api_base": "https://api.openai.com/v1",
+        "api_key": "",
+        "model": "dall-e-3",
+        "quality": "standard",
+        "timeout": 90
+      },
+      "gemini_web": {
+        "label": "Gemini 网页版 (gemini.google.com)",
+        "auto_browser_cookies": true,
+        "secure_1psid": "可选，若启用 auto_browser_cookies 且本机浏览器已登录则留空即可自动提取",
+        "secure_1psidts": "可选，填写浏览器 __Secure-1PSIDTS Cookie",
+        "secure_1psidcc": "可选，填写浏览器 __Secure-1PSIDCC Cookie",
+        "proxy": "http://127.0.0.1:7890",
+        "timeout": 120
+      }
+    }
+  },
+  "video": {
+    "enable": false,
+    "in_chat": true,
+    "owner_private_unlimited": true,
+    "max_videos": 1,
+    "frames": 10,
+    "frame_max_side": 640,
+    "frame_bytes": 400000,
+    "max_bytes": 80000000,
+    "max_seconds": 900,
+    "timeout": 300,
+    "max_transcript_chars": 8000,
+    "recent_minutes": 15,
+    "cache_dir": "~/.cache/qqbot-video",
+    "cache_days": 7,
+    "web": {
+      "enable": true,
+      "domains": [
+        "bilibili.com",
+        "b23.tv",
+        "bili2233.cn"
+      ],
+      "douyin_domains": [
+        "douyin.com",
+        "iesdouyin.com"
+      ],
+      "max_links": 2,
+      "qn": 32,
+      "api_timeout": 20,
+      "douyin": {
+        "ratio": "1080p",
+        "note_max_images": 6,
+        "note_download_bytes": 15000000,
+        "note_image_bytes": 800000
+      }
+    },
+    "asr": {
+      "enable": true,
+      "model": "small",
+      "model_dir": "~/.cache/qqbot-whisper",
+      "language": "zh",
+      "compute_type": "int8",
+      "timeout": 120,
+      "hf_endpoint": "https://hf-mirror.com"
+    }
+  },
+  "group_listen": {
+    "enable": false,
+    "max_chars": 120,
+    "digest_chars": 300,
+    "window_minutes": 30
+  },
+  "proactive": {
+    "enable": false,
+    "idle_minutes": 25,
+    "check_interval": 60,
+    "max_per_hour": 2,
+    "max_per_day": 8,
+    "cooldown_minutes": 25,
+    "global_max_per_hour": 6,
+    "random_reply": 0.3,
+    "random_reply_max_per_hour": 4,
+    "random_reply_max_per_day": 20,
+    "quiet_hours": [
+      23,
+      8
+    ],
+    "only_groups": [],
+    "deny_groups": [],
+    "activity_adaptive": true,
+    "activity_window_minutes": 30,
+    "activity_hot_messages": 10,
+    "idle_minutes_active": 15,
+    "idle_minutes_quiet": 60,
+    "dedup_last_n": 3,
+    "topic_seeds": [
+      "今天大家有什么新鲜事吗",
+      "最近在追什么剧/玩什么游戏",
+      "分享一个好笑的段子或表情",
+      "有没有人一起点宵夜（白饭也行）"
+    ],
+    "time_of_day": {
+      "enable": true,
+      "slots": [
+        {
+          "start": 7,
+          "end": 10,
+          "idle_minutes": 40,
+          "hint": "早上好，跟群里打个招呼、问问今天有什么安排"
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "idle_minutes": 30,
+          "hint": "饭点了，聊聊今天吃什么（你最爱白饭）"
+        },
+        {
+          "start": 22,
+          "end": 23,
+          "idle_minutes": 40,
+          "hint": "夜深了，关心一下还没睡的人、提醒早点休息"
+        }
+      ]
+    },
+    "owner": {
+      "enable": true,
+      "check_interval": 60,
+      "max_interval": 600,
+      "max_chars": 400,
+      "respect_quiet": false,
+      "next_default_minutes": 5,
+      "next_min_minutes": 1,
+      "next_max_minutes": 120
+    }
+  },
+  "persona_adaptive": {
+    "enable": false,
+    "auto_switch": true,
+    "per_user": true,
+    "switch_min_interval_minutes": 30,
+    "pref_ttl_minutes": 240,
+    "signals": {
+      "dafeiyu": [
+        "吃饭",
+        "白饭",
+        "饿了",
+        "好饿",
+        "请客",
+        "外卖",
+        "宵夜",
+        "好吃",
+        "干饭"
+      ],
+      "yujie": [
+        "好累",
+        "累死",
+        "加班",
+        "失眠",
+        "睡不着",
+        "委屈",
+        "难受",
+        "生病",
+        "压力",
+        "emo",
+        "心情不好"
+      ],
+      "shaonv": [
+        "学习",
+        "作业",
+        "考试",
+        "题目",
+        "问题",
+        "游戏",
+        "好奇",
+        "为什么",
+        "代码",
+        "bug",
+        "好耶"
+      ],
+      "loli": [
+        "可爱",
+        "摸头",
+        "零食",
+        "糖果",
+        "抱抱",
+        "贴贴",
+        "好萌"
+      ]
+    }
+  },
+  "persona_switch": {
+    "enable": true,
+    "owner_only": false,
+    "owner_qq": "",
+    "command": "/切换性格"
+  },
+  "shell_tool": {
+    "enable": true,
+    "owner_qq": "",
+    "private_only": true,
+    "prefix": "/shell",
+    "ttl_seconds": 1800,
+    "timeout": 60,
+    "max_output_chars": 4000,
+    "cwd": "",
+    "shell": "/bin/bash",
+    "deny": [],
+    "always_on": true
+  },
+  "native_exec": {
+    "enable": true,
+    "owner_qq": "",
+    "max_rounds": 12,
+    "timeout": 900,
+    "max_concurrent": 2,
+    "max_output_chars": 6000,
+    "max_read_bytes": 2000000,
+    "roots": [
+      "/home/user",
+      "/tmp"
+    ],
+    "backup_dir": "/tmp/qqbot-native-backups",
+    "progress_after": 90,
+    "engines": [
+      "codebuddy",
+      "qoder",
+      "qoder-cn"
+    ],
+    "cli_timeout": 600,
+    "cli_max_chars": 4000,
+    "cli_dirs": [
+      "~/.local/share/StardewBridge"
+    ],
+    "sudo": {
+      "enable": true,
+      "prefix": "/sudo",
+      "default_minutes": 10,
+      "max_minutes": 60
+    },
+    "deny": [],
+    "max_terms": 2
+  },
+  "qq_tools": {
+    "enable": true,
+    "owner_qq": "",
+    "voice_character": "",
+    "voice_group": "",
+    "voice_private_recall": true,
+    "voice_group_allow": [],
+    "voice_private_mode": "auto",
+    "video_unlimited": false,
+    "confirm_ttl_seconds": 180,
+    "allow_self_profile": true,
+    "allow_owner_tools": false,
+    "allow_send_msg": true,
+    "send_msg_max_chars": 300,
+    "rate": {
+      "read_seconds": 3,
+      "group_seconds": 30,
+      "self_seconds": 120,
+      "account_seconds": 600,
+      "self_per_hour": 6,
+      "self_per_day": 20,
+      "qzone_per_hour": 2,
+      "qzone_per_day": 3,
+      "notice_per_day": 5,
+      "like_per_day": 10,
+      "qzone_comment_per_hour": 1,
+      "qzone_comment_per_day": 3,
+      "qzone_comment_seconds": 300,
+      "video_per_hour": 3,
+      "video_per_day": 10,
+      "send_msg_seconds": 30,
+      "send_msg_per_hour": 6,
+      "send_msg_per_day": 30,
+      "send_msg_per_target_per_day": 5
+    },
+    "identity_ttl_seconds": 900,
+    "allow_qzone_comment": true,
+    "owner_skip_confirm": true,
+    "group_sync_seconds": 1800,
+    "group_roster_max": 500
+  },
+  "file_out": {
+    "enable": true,
+    "dir": "out",
+    "max_mb": 25,
+    "keep_days": 3,
+    "max_per_reply": 2,
+    "fallback_lines": 20,
+    "upload_timeout": 180
+  },
+  "tools": {
+    "enable": false,
+    "python": "python3",
+    "cwd": "/path/to/project",
+    "api_base": "http://127.0.0.1:8011",
+    "scan_timeout": 900,
+    "max_output_chars": 2500,
+    "max_rounds": 6,
+    "turn_tool_chars": 12000,
+    "stay_seconds": 300,
+    "websearch": {
+      "provider": "codebuddy",
+      "engines": [
+        "codebuddy",
+        "qoder",
+        "qoder-cn"
+      ],
+      "timeout": 150
+    }
+  },
+  "subagent": {
+    "enable": true,
+    "name": "粼粼",
+    "persona_file": "personas/linlin.md",
+    "delegate_tools": [
+      "websearch",
+      "webfetch",
+      "scan"
+    ],
+    "tools": [
+      "kb_query",
+      "report",
+      "quote",
+      "websearch",
+      "webfetch",
+      "scan"
+    ],
+    "max_rounds": 4,
+    "timeout": 900,
+    "max_concurrent": 2,
+    "max_pending": 4,
+    "max_per_session_per_hour": 12,
+    "thinking": false,
+    "agents": {
+      "repo": {
+        "name": "翻库的",
+        "persona_file": "personas/linlin.md",
+        "tools": [
+          "kb_query"
+        ],
+        "delegate_tools": [],
+        "max_rounds": 3,
+        "timeout": 300,
+        "task_label": "要翻的项目记录"
+      }
+    }
+  },
+  "members": {
+    "enable": true,
+    "max_positions": 50,
+    "brief_chars": 400
+  },
+  "life": {
+    "enable": true,
+    "status_command": "/状态",
+    "social_drain_per_chat": 1.2,
+    "mood_half_life_hours": 6
+  },
+  "affinity": {
+    "enable": true,
+    "owner_score": 100,
+    "default_score": 55,
+    "step": 1,
+    "max_step": 3,
+    "judge_step": 2,
+    "llm_judge": true
+  },
+  "emotion": {
+    "enable": true,
+    "half_life_min": 45,
+    "arousal_base": 0.35,
+    "spill_window_min": 20,
+    "spill_max": 0.18,
+    "skip_below": -0.4,
+    "skip_prob": 0.3,
+    "delay_max_sec": 3.0,
+    "event_ttl_hours": 24,
+    "mood_weight": 0.55,
+    "mood_sink_ratio": 0.12
+  },
+  "voice_style": {
+    "enable": true,
+    "pick": 3,
+    "max_chars": 40,
+    "harvest_minutes": 10,
+    "harvest_batch": 200,
+    "human_weight": 1,
+    "self_weight": 0.7,
+    "decay_days": 60,
+    "max_keep": 800
+  },
+  "evolve": {
+    "enable": true,
+    "command": "/进化",
+    "every_days": 7,
+    "max_lines": 3,
+    "keep": 8,
+    "min_samples": 30,
+    "min_new_samples": 20
+  },
+  "review": {
+    "enable": true,
+    "command": "/复盘"
+  },
+  "style_learn": {
+    "enable": true,
+    "min_samples": 8,
+    "margin": 0.12,
+    "top_n": 2,
+    "counter": true,
+    "counter_below": -0.2
+  },
+  "life_loop": {
+    "enable": true,
+    "interval": 300,
+    "quiet_hours": [
+      23,
+      7
+    ],
+    "qzone_ugc_right": 4,
+    "share_groups": [],
+    "max_per_day": {
+      "sign": 1,
+      "qzone_post": 1,
+      "qzone_like": 2,
+      "share": 1
+    },
+    "slots": [
+      {
+        "name": "morning",
+        "start": 8,
+        "end": 10,
+        "actions": [
+          "sign",
+          "share"
+        ]
+      },
+      {
+        "name": "noon",
+        "start": 11,
+        "end": 14,
+        "actions": [
+          "qzone_like",
+          "share"
+        ]
+      },
+      {
+        "name": "evening",
+        "start": 19,
+        "end": 22,
+        "actions": [
+          "qzone_post",
+          "sign"
+        ]
+      }
+    ]
+  },
+  "profiles": {
+    "enable": true,
+    "db_path": "profiles.db",
+    "distill_at": 12
+  },
+  "memewiki": {
+    "enable": true,
+    "inject": true,
+    "max_inject_chars": 460,
+    "bundled_db": "data/memewiki/memes.db",
+    "local_db": "memewiki.db",
+    "max_memes": 2
+  },
+  "friend_requests": {
+    "enable": true,
+    "notify_owner": true,
+    "doubt": true,
+    "poll_doubt_seconds": 120,
+    "max_per_poll": 5,
+    "min_history": 3,
+    "max_per_day": 20,
+    "db_path": "friend_requests.db"
+  },
+  "bili_account": {
+    "enable": true,
+    "cookie_file": "bili_account.json",
+    "owner_qq": "",
+    "comment_per_hour": 1,
+    "comment_per_day": 3,
+    "comment_cooldown_seconds": 300,
+    "max_comment_chars": 300
+  },
+  "pc_tools": {
+    "enable": true,
+    "owner_qq": "",
+    "allow_input": true,
+    "allow_power": false,
+    "screenshot_dir": "/tmp/qqbot-pc",
+    "screenshot_max_side": 1600,
+    "max_output_chars": 3000
+  },
+  "project_tools": {
+    "enable": true,
+    "owner_qq": "",
+    "roots": [
+      "/path/to/workspace"
+    ],
+    "max_read_bytes": 200000,
+    "max_output_chars": 4000,
+    "run_timeout": 120,
+    "backup_dir": "/tmp/qqbot-project-backups",
+    "codebuddy_exe": "codebuddy",
+    "agent_timeout": 600,
+    "agent_permission_mode": "acceptEdits"
+  },
+  "paper_trading": {
+    "enable": true,
+    "skill_dir": "~/.workbuddy/skills/a-share-paper-trading",
+    "python": "/usr/bin/python3",
+    "owner_qq": "",
+    "trade_owner_only": true,
+    "timeout": 20
+  },
+  "weiyun": {
+    "enable": true,
+    "owner_qq": "",
+    "token_file": "weiyun_token.json",
+    "mcp_url": "https://www.weiyun.com/api/v3/mcpserver",
+    "download_dir": "~/.cache/qqbot-weiyun",
+    "max_download_bytes": 209715200,
+    "max_upload_bytes": 104857600,
+    "send_to_qq_max_bytes": 31457280
+  },
+  "autopilot": {
+    "enable": true,
+    "dry_run": true,
+    "owner_qq": "",
+    "manager_interval_minutes": 30,
+    "trader_interval_minutes": 3,
+    "manager_max_rounds": 5,
+    "manager_max_tokens": 4000,
+    "trader_max_rounds": 4,
+    "round_timeout_seconds": 600,
+    "trader_timeout_seconds": 240,
+    "trader_persona_file": "personas/trader.md",
+    "notify_on_trade": true,
+    "notify_always": false,
+    "notify_strategy": false,
+    "python": "/usr/bin/python3"
+  },
+  "reply": {
+    "self_check": {
+      "enable": true,
+      "min_chars": 60
+    }
+  },
+  "voice_call": {
+    "enable": true,
+    "owner_qq": "",
+    "host": "0.0.0.0",
+    "port": 8788,
+    "public_url": "",
+    "asr": "auto",
+    "asr_group": "",
+    "whisper_model": "~/.cache/qqbot-whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120",
+    "whisper_threads": 8,
+    "tts": "qq",
+    "voice_character": "",
+    "ticket_ttl": 600,
+    "max_call_seconds": 3600,
+    "max_utterance_seconds": 20,
+    "sentence_chars": 48,
+    "vad": {
+      "threshold": 350,
+      "start_ms": 200,
+      "end_ms": 700
+    }
+  },
+  "brain": {
+    "enable": true,
+    "model": "",
+    "db_path": "brain.db",
+    "embedding": {
+      "enable": true,
+      "model": "doubao-embedding-vision",
+      "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "path": "/embeddings/multimodal",
+      "dimensions": 1024,
+      "timeout": 4
+    },
+    "temperament": {
+      "dopamine": 0.4,
+      "serotonin": 0.55,
+      "cortisol": 0.25,
+      "oxytocin": 0.3,
+      "norepinephrine": 0.3,
+      "acetylcholine": 0.4
+    },
+    "memory": {
+      "batch_turns": 4,
+      "flush_sec": 300,
+      "recall_limit": 5,
+      "spread_hops": 2,
+      "spread_decay": 0.6,
+      "working_memory_min": 15,
+      "max_neurons": 20000
+    },
+    "drives": {
+      "lonely_tau_hours": 6,
+      "bored_tau_hours": 3,
+      "night_hours": [
+        1,
+        8
+      ]
+    },
+    "sleep": {
+      "hour_start": 3,
+      "hour_end": 6,
+      "consolidate": true,
+      "drift_rate": 0.01
+    }
+  }
+}

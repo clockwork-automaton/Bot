@@ -1,0 +1,45 @@
+# 密钥 / 本机配置（config.json 含 listen.access_token 与 llm.api_key 等，绝不入库）
+.env
+config.json
+
+# 运行时数据库（history.db / emoji.db / profiles.db + SQLite 的 WAL/SHM 边车）
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# 例外：梗库的内置快照是**随仓库分发的资产**，不是运行时数据（上面那条会连它一起吞掉）。
+# 重建：python scripts/build_memewiki.py --src <上游 memes.db>
+!data/memewiki/memes.db
+
+# 运行时数据目录
+emojis/
+logs/
+
+# 虚拟环境 / 字节码
+.venv/
+__pycache__/
+
+# 日志
+*.log
+
+# 工具产物 / 回收站
+.workbuddy/
+.Trash-0/
+
+# B 站登录 cookie（SESSDATA/bili_jct，绝不入库）
+bili_account.json
+
+# 微云 MCP token（等同网盘访问凭据，绝不入库）
+weiyun_token.json
+# 运行时产物，不入库
+out/
+
+# C# mod 的构建产物（源码入库，dll 重新 build 就有）
+stardew/BridgeMod/bin/
+stardew/BridgeMod/obj/
+
+# CodeBuddy 多号代理运行时凭据与配置（绝不入库）
+codebuddy_proxy_config.json
+codebuddy_proxy_accounts.json
+data/codebuddy_cli_profiles/
